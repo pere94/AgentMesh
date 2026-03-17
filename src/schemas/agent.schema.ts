@@ -15,6 +15,16 @@ export const A2ACapabilitiesSchema = z.object({
   streaming: z.boolean().optional(),
 });
 
+/** Geolocalización opcional del agente (negocio físico o área de servicio) */
+export const AgentLocationSchema = z.object({
+  country: z.string().optional(),   // ISO 3166-1 alpha-2, e.g. 'ES'
+  city: z.string().optional(),
+  lat: z.number().min(-90).max(90).optional(),
+  lon: z.number().min(-180).max(180).optional(),
+});
+
+export type AgentLocation = z.infer<typeof AgentLocationSchema>;
+
 /** Manifest A2A publicado por el agente en /.well-known/agent.json */
 export const AgentManifestSchema = z.object({
   name: z.string(),
@@ -26,6 +36,7 @@ export const AgentManifestSchema = z.object({
   defaultInputModes: z.array(z.string()).optional(),
   defaultOutputModes: z.array(z.string()).optional(),
   capabilities: A2ACapabilitiesSchema.optional(),
+  location: AgentLocationSchema.optional(), // campo extendido, no parte del core A2A
 });
 
 export type AgentManifest = z.infer<typeof AgentManifestSchema>;

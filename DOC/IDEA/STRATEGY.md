@@ -201,3 +201,40 @@ Dado el stack actual (Bun + TypeScript), lo más coherente es:
 - [ ] Crawler de fuentes externas (HF Spaces, GitHub topics A2A)
 - [ ] SDK mínimo npm + pip con tool para LangChain/CrewAI
 - [ ] Store web público (Astro) — lanzar cuando haya 500+ agentes verificados
+- [ ] Soporte de geolocalización en búsquedas (`geo_distance` en Elasticsearch)
+
+---
+
+## 10. Segmentos y Evolución del Discovery
+
+### Quién publica agentes en AgentMesh
+El segmento más natural y con menor fricción para publicar agentes son los **pequeños negocios y profesionales independientes** que tienen un servicio digitalizable:
+- Clínicas veterinarias, dentistas, fisioterapeutas (gestión de citas)
+- Despachos de abogados y gestorías (revisión de documentos, consultas)
+- Agencias de marketing (generación de contenido, análisis)
+- Talleres, fontaneros, electricistas (presupuestos, disponibilidad)
+
+Estos negocios no tienen equipo de integración. Publicar un `agent.json` es su única forma de tener presencia en el ecosistema agentico sin depender de marketplaces cerrados con comisiones.
+
+### Evolución del discovery por fases
+
+**Fase 1 — Discovery por capacidad (implementado)**
+```
+"quiero un agente que gestione citas veterinarias"
+→ lista de agentes con esa skill
+```
+
+**Fase 2 — Discovery por capacidad + contexto geográfico**
+```
+"quiero cita para mi perro en Barcelona"
+→ agentes con skill: appointment-booking + domain: veterinary + geo: Barcelona ≤ 10km
+```
+Requiere: campo `location` en el manifest + mapping `geo_point` en Elasticsearch.
+
+**Fase 3 — Discovery autónomo (orquestador)**
+```
+Otro agente hace la query a AgentMesh + elige el resultado
++ conecta directamente via A2A
+→ el usuario nunca toca nada manualmente
+```
+Este es el endgame: AgentMesh como infraestructura invisible que alimenta orquestadores.

@@ -10,7 +10,7 @@ The internet is becoming a network of autonomous agents — but without a direct
 
 There is no standard way for an agent or developer to ask *"Who can do this task?"* and get a reliable, structured answer. Until now.
 
-**AgentMesh is the missing routing layer of the A2A ecosystem.** It crawls the web for agents that publish an [A2A](https://a2a-protocol.org/latest/) manifest, indexes their capabilities semantically, and resolves any natural language intent into a list of ready-to-connect endpoints.
+**AgentMesh is the missing routing layer of the A2A ecosystem.** It crawls the **global web** for any agent — on any domain, in any country — that publishes an [A2A](https://a2a-protocol.org/latest/) manifest, indexes their capabilities semantically, and resolves any natural language intent into a list of ready-to-connect endpoints. No central registry. No whitelist. If your agent is on the internet and speaks A2A, AgentMesh will find it.
 
 ```
 User: "I need an agent that translates legal documents"
@@ -79,6 +79,10 @@ The Agentic Web won't wait. By simply exposing an `agent.json`, your agent becom
 ```
 https://yourdomain.com/.well-known/agent.json
 ```
+
+This works for everyone — from a solo developer publishing a data-processing agent to a veterinary clinic making its appointment service discoverable to any AI orchestrator in the world. If your business has a capability that can be automated, AgentMesh is how the Agentic Web finds you.
+
+> _Coming soon: geo-aware discovery — so "find a vet near Barcelona" returns agents filtered by location._
 
 AgentMesh crawls the web automatically — but if you want to be indexed immediately, you will soon be able to raise your hand:
 
@@ -184,11 +188,13 @@ See [`endpoints-http/`](endpoints-http/) for ready-to-run [REST Client](https://
 
 ## How Discovery Works
 
-The crawler probes every seed domain for A2A manifests at:
+AgentMesh aims to index every A2A-compliant agent on the internet. The crawler probes domains for manifests at:
 1. `/.well-known/agent.json` — canonical A2A path
 2. `/.well-known/ai-agent.json` — backwards compatibility
 
-Valid manifests are parsed, semantically indexed, and served through the API. Seeds are read from [`seeds.txt`](seeds.txt).
+Valid manifests are parsed, semantically indexed, and exposed through the API.
+
+The crawler bootstraps from [`seeds.txt`](seeds.txt) — a growing list of known domains — and expands continuously as new agents are submitted or discovered. The goal is a **global, open census of AI agents**: no domain excluded, no registration required.
 
 ---
 
