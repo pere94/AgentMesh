@@ -1,0 +1,33 @@
+services:
+  # Nodo Principal de AgentMesh
+  agentmesh-db:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.11.0
+    container_name: agentmesh-db
+    environment:
+      - node.name=agentmesh-db
+      - cluster.name=agentmesh-cluster
+      - cluster.initial_master_nodes=agentmesh-db
+      - bootstrap.memory_lock=true
+      - "ES_JAVA_OPTS=-Xms2g -Xmx2g" # 2GB es ideal para empezar
+      - xpack.security.enabled=false # Simplificamos para el desarrollo inicial
+      - http.host=0.0.0.0
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    volumes:
+      - es_data:/usr/share/elasticsearch/data
+    ports:
+      # Exponemos a localhost para que Bun lo vea
+      - "9200:9200"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:9200/_cluster/health || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  es_data:
+    driver: local
+
+    

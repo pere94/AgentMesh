@@ -1,0 +1,1 @@
+Aqui dejamos todos los .http que sirven para probar los endpoints de la API. No es código de producción, sino un "sandbox" para hacer peticiones manuales durante el desarrollo. Puedes usar la extensión REST Client de VSCode para ejecutarlos directamente desde el editor.

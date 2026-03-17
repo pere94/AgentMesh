@@ -1,0 +1,34 @@
+# Elasticsearch test requests for AgentMesh
+
+### Check cluster health
+GET http://localhost:9200/_cluster/health?pretty
+
+### Root node / info
+GET http://localhost:9200/
+
+### List indices
+GET http://localhost:9200/_cat/indices?v
+
+### Get mapping for 'agents' index
+GET http://localhost:9200/agents/_mapping?pretty
+
+### Index a test document and refresh
+POST http://localhost:9200/agents/_doc?refresh
+Content-Type: application/json
+
+{
+	"agent_id": "test-1",
+	"domain": "example",
+	"capability": { "name": "Test", "description": "Desc", "keywords": ["k1"] },
+	"connectivity": { "protocol": "http", "endpoint": "https://example.com" },
+	"discovered_at": "2026-03-17T00:00:00Z"
+}
+
+### Search for the test document
+GET http://localhost:9200/agents/_search?pretty
+Content-Type: application/json
+
+{
+	"query": { "match": { "agent_id": "test-1" } }
+}
+

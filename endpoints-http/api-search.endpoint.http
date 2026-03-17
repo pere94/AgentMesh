@@ -1,0 +1,28 @@
+# AgentMesh API — Búsqueda de agentes
+
+### Info de la API
+GET http://localhost:3000/
+
+### Buscar por intención en lenguaje natural
+GET http://localhost:3000/search/intent?q=necesito traducir documentos&size=5
+
+### Buscar por intención — clasificar textos
+GET http://localhost:3000/search/intent?q=quiero clasificar el contenido de un email
+
+### Buscar por intención — resumir un documento largo
+GET http://localhost:3000/search/intent?q=resume este informe en 3 puntos clave
+
+### Buscar por keyword exacto
+GET http://localhost:3000/search/keyword?keyword=NLP
+
+### Buscar por keyword — traducción
+GET http://localhost:3000/search/keyword?keyword=traducción
+
+### Listar todos los agentes de un dominio
+GET http://localhost:3000/search/domain?domain=localhost
+
+### Agentes similares a translator-v1
+GET http://localhost:3000/search/similar/translator-v1?size=5
+
+### Agentes similares a summarizer-v1
+GET http://localhost:3000/search/similar/summarizer-v1?size=5

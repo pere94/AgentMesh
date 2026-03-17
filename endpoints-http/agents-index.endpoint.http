@@ -1,0 +1,64 @@
+# Consultas sobre el índice 'agents' de AgentMesh
+
+### Todos los agentes indexados (máx 100)
+GET http://localhost:9200/agents/_search?pretty
+Content-Type: application/json
+
+{
+  "size": 100,
+  "query": { "match_all": {} },
+  "sort": [{ "discovered_at": { "order": "desc" } }]
+}
+
+### Contar cuántos agentes hay
+GET http://localhost:9200/agents/_count?pretty
+
+### Buscar agente por agent_id exacto
+GET http://localhost:9200/agents/_doc/translator-v1?pretty
+
+### Buscar por dominio
+GET http://localhost:9200/agents/_search?pretty
+Content-Type: application/json
+
+{
+  "query": { "term": { "domain": "localhost" } }
+}
+
+### Buscar por intención en todos los campos de capability (multi_match)
+GET http://localhost:9200/agents/_search?pretty
+Content-Type: application/json
+
+{
+  "query": {
+    "multi_match": {
+      "query": "necesito traducir documentos",
+      "fields": [
+        "capability.name^3",
+        "capability.description^2",
+        "capability.keywords"
+      ],
+      "type": "best_fields"
+    }
+  }
+}
+
+### Buscar por keyword en la lista de keywords
+GET http://localhost:9200/agents/_search?pretty
+Content-Type: application/json
+
+{
+  "query": { "term": { "capability.keywords": "NLP" } }
+}
+
+### Ver solo campos relevantes (sin _source completo)
+GET http://localhost:9200/agents/_search?pretty
+Content-Type: application/json
+
+{
+  "size": 100,
+  "_source": ["agent_id", "domain", "capability.name", "connectivity.endpoint", "discovered_at"],
+  "query": { "match_all": {} }
+}
+
+### Borrar un agente por agent_id
+DELETE http://localhost:9200/agents/_doc/translator-v1?pretty

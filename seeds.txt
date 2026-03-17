@@ -1,0 +1,10 @@
+# Dominios públicos (sin manifiesto por ahora)
+openai.com
+anthropic.com
+github.com
+langchain.com
+
+# Agentes locales de prueba (levantar con: make agents-up)
+http://localhost:4001
+http://localhost:4002
+http://localhost:4003
