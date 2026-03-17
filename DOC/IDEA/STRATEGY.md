@@ -196,6 +196,7 @@ Dado el stack actual (Bun + TypeScript), lo más coherente es:
 
 - [ ] Campo `verified` + `last_checked` en `AgentDocSchema` y mapping de Elasticsearch
 - [ ] Healthcheck de liveness en `src/crawler/engine.ts`
+- [ ] Endpoint `POST /agents/submit` — registro activo por parte del creador del agente (push model)
 - [ ] Endpoint `POST /admin/takedown` en la API
 - [ ] Crawler de fuentes externas (HF Spaces, GitHub topics A2A)
 - [ ] SDK mínimo npm + pip con tool para LangChain/CrewAI
