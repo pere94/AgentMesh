@@ -10,7 +10,7 @@ The internet is becoming a network of autonomous agents — but without a direct
 
 There is no standard way for an agent or developer to ask *"Who can do this task?"* and get a reliable, structured answer. Until now.
 
-**AgentMesh is the missing routing layer of the A2A ecosystem.** It crawls the web for agents that publish an [A2A](https://google.github.io/A2A/) manifest, indexes their capabilities semantically, and resolves any natural language intent into a list of ready-to-connect endpoints.
+**AgentMesh is the missing routing layer of the A2A ecosystem.** It crawls the web for agents that publish an [A2A](https://a2a-protocol.org/latest/) manifest, indexes their capabilities semantically, and resolves any natural language intent into a list of ready-to-connect endpoints.
 
 ```
 User: "I need an agent that translates legal documents"
@@ -34,7 +34,7 @@ User: "I need an agent that translates legal documents"
 
 ## 💎 Why AgentMesh
 
-The [A2A protocol](https://google.github.io/A2A/) — backed by Google, Salesforce, SAP and Atlassian — defines **how agents communicate**. It does not define **how they are found**. That is the missing routing layer. That is AgentMesh.
+The [A2A protocol](https://a2a-protocol.org/latest/) — backed by Google, Salesforce, SAP and Atlassian — defines **how agents communicate**. It does not define **how they are found**. That is the missing routing layer. That is AgentMesh.
 
 | | Traditional Marketplaces | AgentMesh |
 |---|---|---|
@@ -55,7 +55,16 @@ Query the index from any orchestrator in seconds:
 ```python
 # LangChain / CrewAI / AutoGPT — plug and play
 import requests
-agents = requests.get("https://agentmesh.io/search/intent?q=translate legal PDF").json()
+
+# Find an agent that can analyze stock market data and generate reports
+agents = requests.get("http://localhost:3000/search/intent?q=analyze NVIDIA stock performance and generate a risk report").json()
+
+# Find an agent that can process and validate legal contracts
+agents = requests.get("http://localhost:3000/search/intent?q=review a supplier contract and flag non-standard clauses").json()
+
+# Find an agent that can orchestrate multi-step data pipelines
+agents = requests.get("http://localhost:3000/search/intent?q=extract invoice data from PDF and sync to ERP system").json()
+
 # → connect directly to agents[0]["url"] via A2A — no middleman, ever
 ```
 
@@ -74,7 +83,7 @@ https://yourdomain.com/.well-known/agent.json
 AgentMesh crawls the web automatically — but if you want to be indexed immediately, you will soon be able to raise your hand:
 
 ```http
-POST https://agentmesh.io/agents/submit
+POST http://localhost:3000/agents/submit
 Content-Type: application/json
 
 { "url": "https://yourdomain.com" }
@@ -141,12 +150,22 @@ API available at `http://localhost:3000`.
 
 ### Search by natural language intent
 ```http
-GET /search/intent?q=I need an agent that translates documents&size=5
+# Financial analysis
+GET /search/intent?q=get real-time stock statistics and analyst sentiment for a ticker&size=5
+
+# Legal & compliance
+GET /search/intent?q=audit a GDPR data processing agreement and flag risks&size=5
+
+# Business automation
+GET /search/intent?q=monitor a supplier's website and alert me when pricing changes&size=5
+
+# Healthcare & research
+GET /search/intent?q=search clinical trials for a given diagnosis and summarize eligibility criteria&size=5
 ```
 
 ### Search by exact keyword
 ```http
-GET /search/keyword?keyword=NLP
+GET /search/keyword?keyword=financial-analysis
 ```
 
 ### List all agents from a domain
